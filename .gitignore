@@ -1,0 +1,24 @@
+# Secrets & environnement
+.env
+.env.*
+!.env.example
+*.bak*
+
+# Données runtime (SQLite, cookies)
+data/
+cookies.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs
+*.log
+logs/
+
+# OS / éditeurs
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<meta charset='utf-8'>
+<!--BASE-->
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<meta name='mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'>
+<meta name='apple-mobile-web-app-title' content='VidSum'>
+<meta name='theme-color' content='#06070d'>
+<!-- Polices système uniquement : pas de Google Fonts, aucune requête tierce au chargement. -->
+<link rel='manifest' href='manifest.json'>
+<link rel='apple-touch-icon' href='static/icons/apple-touch-icon.png'>
+<link rel='icon' type='image/png' href='static/icons/icon-192.png'>
+<link rel='stylesheet' href='static/style.css'>
+<title>VidSum</title>
+</head>
+<body>
+<header class='top'>
+  <div class='brand'><span class='logo' aria-hidden='true'>V</span><span class='name'>VidSum</span></div>
+  <div class='actions'>
+    <button id='btn-history' class='icon-btn' type='button' aria-label='Historique'>🕐</button>
+    <button id='btn-tips' class='icon-btn' type='button' aria-label='Conseils'>💡</button>
+  </div>
+</header>
+<main>
+  <section class='card stats' aria-label='Statistiques'>
+    <div><strong id='st-videos'>0</strong><span>vidéos</span></div>
+    <div><strong id='st-minutes'>0</strong><span>minutes gagnées</span></div>
+    <div><strong id='st-platforms'>0</strong><span>plateformes</span></div>
+  </section>
+
+  <section class='card'>
+    <div class='input-row'>
+      <label class='url-field'>
+        <span aria-hidden='true'>🔗</span>
+        <input id='url' type='url' inputmode='url' autocomplete='off' autocapitalize='off' spellcheck='false' placeholder='Collez un lien vidéo ici...' aria-label='Lien de la vidéo'>
+      </label>
+      <button id='btn-paste' class='ghost' type='button'>Coller</button>
+    </div>
+    <div id='modes' class='modes' role='radiogroup' aria-label='Type de résumé'></div>
+    <div id='error' class='error' role='alert' hidden></div>
+    <button id='btn-go' class='primary' type='button'>Résumer</button>
+    <p id='progress' class='progress' aria-live='polite' hidden></p>
+  </section>
+
+  <section id='result' class='card result' hidden>
+    <div class='result-head'>
+      <div>
+        <h2 id='res-title'></h2>
+        <p id='res-meta' class='meta'></p>
+      </div>
+      <button id='btn-copy' class='ghost' type='button'>Copier</button>
+    </div>
+    <div id='res-body' class='md'></div>
+  </section>
+
+  <section id='history' class='card panel' hidden>
+    <h2>Historique</h2>
+    <ul id='history-list'></ul>
+  </section>
+
+  <section id='tips' class='card panel tips' hidden>
+    <h2>Conseils</h2>
+    <ul>
+      <li><strong>Partager depuis YouTube.</strong> Créez un raccourci « Résumer » :
+        <ol>
+          <li>Dans l’app Raccourcis, ajoutez 3 actions : « Encoder l’URL » (entrée = Entrée du raccourci), puis « Texte » = <code>https://vidsum.example.com/vidsum/?url=</code> suivi de l’URL encodée, puis « Ouvrir l’URL » (le Texte).</li>
+          <li>Touchez ⓘ → activez « Afficher dans la feuille de partage » et « Recevoir : URLs uniquement ».</li>
+          <li>Dans YouTube, Partager → « Résumer » : VidSum s’ouvre et résume automatiquement.</li>
+        </ol>
+      </li>
+      <li><strong>Sous-titres d’abord.</strong> Quand la vidéo en a, le résumé arrive en quelques secondes. Sinon, l’audio est transcrit sur le serveur : comptez quelques minutes pour une vidéo longue.</li>
+      <li><strong>Installer sur iPhone.</strong> Dans Safari, touchez Partager puis « Sur l’écran d’accueil ».</li>
+      <li><strong>Traduction.</strong> Ce mode traduit le texte intégral en français au lieu de le résumer.</li>
+    </ul>
+  </section>
+</main>
+<script src='static/app.js'></script>
+</body>
+</html>

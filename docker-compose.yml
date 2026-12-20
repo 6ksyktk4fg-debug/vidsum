@@ -1,0 +1,34 @@
+services:
+  vidsum:
+    build: .
+    image: vidsum:latest
+    container_name: vidsum
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - 127.0.0.1:8084:8080
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - DEEPSEEK_BASE_URL=${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      - DEEPSEEK_MODEL=${DEEPSEEK_MODEL:-deepseek-chat}
+      - WHISPER_MODEL=${WHISPER_MODEL:-base}
+      - PATH_PREFIX=${PATH_PREFIX:-/vidsum}
+      - APP_TOKEN=${APP_TOKEN:-}
+      - MAX_WHISPER_MINUTES=${MAX_WHISPER_MINUTES:-90}
+      - YT_PROXY=${YT_PROXY:-}
+      - YT_PROXY_ALL=${YT_PROXY_ALL:-false}
+      - QUICK_TOKEN=${QUICK_TOKEN:-}
+      - QUICK_WAIT=${QUICK_WAIT:-25}
+      - NOTIFY_TG_TOKEN=${NOTIFY_TG_TOKEN:-}
+      - NOTIFY_TG_CHAT=${NOTIFY_TG_CHAT:-}
+      - PORT=8080
+    volumes:
+      - ./data:/data
+      - whisper-cache:/home/vidsum/.cache/huggingface
+    mem_limit: 2g
+    cpus: 2
+
+volumes:
+  whisper-cache:
+    name: vidsum-whisper-cache
